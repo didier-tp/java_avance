@@ -59,6 +59,13 @@ public class TestMyStockExchangeDAO {
         //verifier la taille (==2) via un assertTrue(...) approprié
         assertTrue(exchangesS1.size()==2);
       //...
+        //appeler une méthode récupérant tous les échanges associés à la première action
+        MyStockEntity stockEntityAvecExchangesMemeEnModeLazy = stockDAO.findWithExchangesByStockId("S111");
+        List<MyStockExchangeEntity> exchangesS1bis= stockEntityAvecExchangesMemeEnModeLazy.getExchanges();
+        //afficher le résultat via log.info
+        log.info("exchanges pour s1="+exchangesS1bis);
+        //verifier la taille (==2) via un assertTrue(...) approprié
+        assertTrue(exchangesS1bis.size()==2);
     }
 
 

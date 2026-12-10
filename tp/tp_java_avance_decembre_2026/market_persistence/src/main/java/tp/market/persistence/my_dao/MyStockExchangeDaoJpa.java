@@ -18,6 +18,7 @@ public class MyStockExchangeDaoJpa extends GenericDaoJpa<MyStockExchangeEntity,L
     @Override
     public List<MyStockExchangeEntity> findExchangesByStockId(String stockId) {
 
+        /*
         //SOLUTION 1 = BIDOUILLE QUI FONCTIONNE (pas idéal)
         return (List<MyStockExchangeEntity>) MyJpaUtil.execInTransaction(entityManager -> {
            MyStockEntity stockEntity=  entityManager.find(MyStockEntity.class , stockId);
@@ -28,6 +29,14 @@ public class MyStockExchangeDaoJpa extends GenericDaoJpa<MyStockExchangeEntity,L
            }
            return listeExchanges;
         });
+         */
+
+        //SOLUTION 2 = avec mot query specifique
+        return (List<MyStockExchangeEntity>) MyJpaUtil.execInTransaction(entityManager ->
+            entityManager.createQuery("SELECT e FROM MyStockExchangeEntity e  WHERE e.stock.symbol = :sId",MyStockExchangeEntity.class)
+                    .setParameter("sId",stockId)
+                    .getResultList()
+        );
     }
 
 

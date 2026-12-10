@@ -14,6 +14,12 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name="my_stock")
+@NamedEntityGraph(name = "entity-graph-stock-exchanges",
+        attributeNodes = {
+                @NamedAttributeNode(value="exchanges")
+                /* @NamedAttributeNode(value="collection2"),*/
+        }
+)
 public class MyStockEntity {
 
     //.... (id/pk)
