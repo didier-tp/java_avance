@@ -53,8 +53,7 @@ public class TestMyStockExchangeDAO {
         this.stockExchangeDAO.saveNew(se2b);
 
         //appeler une méthode récupérant tous les échanges associés à la première action
-        MyStockEntity s1Relu = stockDAO.findById("S111");
-        List<MyStockExchangeEntity> exchangesS1= s1Relu.getExchanges();
+        List<MyStockExchangeEntity> exchangesS1= stockExchangeDAO.findExchangesByStockId("S111");
         //afficher le résultat via log.info
         log.info("exchanges pour s1="+exchangesS1);
         //verifier la taille (==2) via un assertTrue(...) approprié

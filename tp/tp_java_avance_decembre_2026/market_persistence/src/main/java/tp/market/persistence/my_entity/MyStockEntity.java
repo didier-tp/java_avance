@@ -32,7 +32,7 @@ public class MyStockEntity {
     private double currentQuote; //ex: 348.25 le 7avril2026 à 17h30
 
     //futur OneToMany (seconde phase du tp)
-    @OneToMany(mappedBy = "stock")
+    @OneToMany(mappedBy = "stock", fetch = FetchType.LAZY)
     private List<MyStockExchangeEntity> exchanges;
 
     private Long number;
