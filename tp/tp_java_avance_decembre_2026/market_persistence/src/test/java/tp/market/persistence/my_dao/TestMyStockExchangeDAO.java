@@ -34,11 +34,13 @@ public class TestMyStockExchangeDAO {
         log.info("testStockExchanges");
 
         //créer et sauvegarder une première action (ex: Xyz)
-        //...
-        //...
+        MyStockEntity s1 = new MyStockEntity("Xyz","S111","FR0000180351",842.25);
+        s1 =this.stockDAO.saveNew(s1);
         //créer et sauvegarder deux nouvelles instances de  MyStockExchangeEntity rattachées à la première action
-        //...
-        //...
+        MyStockExchangeEntity se1a = new MyStockExchangeEntity(s1, 845.7, 30, "buyer10", "seller_20");
+        MyStockExchangeEntity se1b = new MyStockExchangeEntity(s1, 846.7, 72, "buyer20", "seller_60");
+        this.stockExchangeDAO.saveNew(se1a);
+        this.stockExchangeDAO.saveNew(se1b);
 
 
         //créer et sauvegarder une deuxième action (ex: Abc)
@@ -51,10 +53,12 @@ public class TestMyStockExchangeDAO {
         this.stockExchangeDAO.saveNew(se2b);
 
         //appeler une méthode récupérant tous les échanges associés à la première action
-        List<MyStockExchangeEntity> exchangesS1= null; //....
+        MyStockEntity s1Relu = stockDAO.findById("S111");
+        List<MyStockExchangeEntity> exchangesS1= s1Relu.getExchanges();
         //afficher le résultat via log.info
-       //...
+        log.info("exchanges pour s1="+exchangesS1);
         //verifier la taille (==2) via un assertTrue(...) approprié
+        assertTrue(exchangesS1.size()==2);
       //...
     }
 

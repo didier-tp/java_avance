@@ -12,8 +12,13 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-//...
+@Entity
+@Table(name="my_stock")
 public class MyStockEntity {
+
+    //.... (id/pk)
+    @Id
+    private String symbol;//ex: OR.PA
 
     @Column(length=24)
     private String isin ;//code (ex: FR0000120321) (ISIN: (International Securities Identification Number)
@@ -21,14 +26,14 @@ public class MyStockEntity {
     //....//255 par defaut
     private String name; //ex: L'Oréal S.A
 
-   //.... (id/pk)
-    private String symbol;//ex: OR.PA
 
    //....
+    @Column(name="current_quote")
     private double currentQuote; //ex: 348.25 le 7avril2026 à 17h30
 
-    //furut OneToMany (seconde phase du tp)
-    //private List<MyStockExchangeEntity> exchanges;
+    //futur OneToMany (seconde phase du tp)
+    @OneToMany(mappedBy = "stock")
+    private List<MyStockExchangeEntity> exchanges;
 
     private Long number;
 

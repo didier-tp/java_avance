@@ -12,15 +12,17 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-//...
+@Entity
+@Table(name="my_stock_echange")
 public class MyStockExchangeEntity {
 
     //... //auto_incr in database
-    //...
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-   //lien n-1 , ...
-//...
+    @ManyToOne
+    @JoinColumn(name="stock_symbol")
     private MyStockEntity stock;
 
     private double price;
