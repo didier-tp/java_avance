@@ -4,6 +4,7 @@ import tp.data.Figure;
 import tp.util.FigureUtil;
 
 import java.util.List;
+import java.util.function.Function;
 
 public class SyntheseTestApp {
 	
@@ -23,29 +24,32 @@ public class SyntheseTestApp {
 		//             RECTANGLE si fig.type vaut Figure.TYPE_RECTANGLE
         //             CERCLE (en francais)  si fig.type vaut Figure.TYPE_CIRCLE
 		//             TYPE DE FIGURE INCONNU sinon (par défaut)
-		/*
-		switch(fig.getType()) {
-		    //....
-		    // à compléter en TP (phase1)
-		    //....
-		};
-		*/
+
+			/*
+			switch(fig.getType()) {
+				case Figure.TYPE_LINE -> System.out.println("LIGNE");
+				case Figure.TYPE_RECTANGLE -> System.out.println("RECTANGLE");
+				case Figure.TYPE_CIRCLE -> System.out.println("CERCLE");
+				default -> System.out.println("TYPE DE FIGURE INCONNU");
+			}
+*/
 			
-		/*
+
 		//PHASE2: via switch/case en tant qu'expression retournant valeur
 		//et pour chaque case :
 		//      fonctionalité de la PHASE1 ET
 		//      via yield , retourner une fonction de transformation adéquate (ex: FigureUtil::figureToCircle)
 		Function<Figure,Object> transformationFunction =
 				switch(fig.getType()) {
-				    //....
-				    // à compléter en TP (phase2)
-				    //....
+					case Figure.TYPE_LINE -> { System.out.println("LIGNE"); yield FigureUtil::figureToLine; }
+					case Figure.TYPE_RECTANGLE ->  { System.out.println("RECTANGLE"); yield FigureUtil::figureToRectangle; }
+					case Figure.TYPE_CIRCLE -> { System.out.println("CERCLE"); yield FigureUtil::figureToCircle; }
+					default -> { System.out.println("TYPE DE FIGURE INCONNU"); yield FigureUtil::figureToUnknown; }
 				};
 				
 		Object resTransformation = transformationFunction.apply(fig);
 		System.out.println("resTransformation="+resTransformation);
-		*/
+
 			
 		}
 	

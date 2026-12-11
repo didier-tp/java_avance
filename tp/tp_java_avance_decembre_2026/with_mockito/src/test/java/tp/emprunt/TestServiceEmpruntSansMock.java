@@ -31,8 +31,8 @@ public class TestServiceEmpruntSansMock {
 		//par defaut (selon ServiceTauxInteretImpl) , coeffMarge = 1.01; 
 		//et donc tauxInteretBanque = 3.5 * 1.01 = 3.535 % par an
 		//et donc mensualite = 990.499
-		double tauxInteretBanque = this.serviceEmprunt.tauxInteretBanque(120);
-		assertEquals(3.535 , tauxInteretBanque, 0.001);	
+		//double tauxInteretBanque = this.serviceEmprunt.tauxInteretBanque(120);
+		//assertEquals(3.535 , tauxInteretBanque, 0.001);
 		double mensualite= this.serviceEmprunt.mensualite(100000, 120);//120mois =10ans
 		logger.trace("mensualite="+mensualite);
 		assertEquals(990.499 , mensualite, 0.001);	

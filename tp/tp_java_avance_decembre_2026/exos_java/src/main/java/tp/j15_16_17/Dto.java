@@ -12,10 +12,43 @@ public class Dto {
 	};
 	
 	//... record LineRecord(...) en PHASE3 du Tp de Synthese
-	
-	//... record RectangleRecord(...) en PHASE3 du Tp de Synthese
+	/*
+	public record RectangleRecord(int x1,int y1,int largeur,int hauteur,String fillColor) {
+
+	}
+	*/
+
+	public record RectangleRecord(int x1,int y1,int largeur,int hauteur,String fillColor) {
+		@Override
+		public String toString() {
+			return """
+					{
+					  "x1" : %d,
+					  "y1" : %d,
+					  "largeur" : %d,
+					  "hauteur" : %d,
+					  "fillColor" : "%s"
+					}
+					""".formatted(x1,y1,largeur,hauteur,fillColor);
+		}
+	};
+
+
 	
 	//... record CircleRecord(...) en PHASE3 du Tp de Synthese
+	public record CircleRecord(int xc,int yc,int radius,String fillColor) {
+		@Override
+		public String toString() {
+			return """
+					{
+					  "xc" : %d,
+					  "yc" : %d,
+					  "radius" : %d,
+					  "fillColor" : "%s"
+					}
+					""".formatted(xc,yc,radius,fillColor);
+		}
+	};
 	
 	//... record FigureRecord(...) en PHASE3 du Tp de Synthese
 

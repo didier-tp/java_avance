@@ -2,6 +2,7 @@ package tp.util;
 
 
 import tp.data.Figure;
+import tp.j15_16_17.Dto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +28,10 @@ public static Object figureToLine(Figure fig) {
 }
 
 public static Object figureToRectangle(Figure fig) {
-	return "Rectangle from " + fig.toString();
+	//return "Rectangle from " + fig.toString();
+	int largeur = fig.getX2()-fig.getX1();
+	int hauteur = fig.getY2()-fig.getY1();
+	return new Dto.RectangleRecord(fig.getX1(),fig.getY1(),largeur,hauteur,fig.getColor());
 	//ce code sera ultérieurement amélioré en PHASE3
 	//En PHASE3 , créer et retourner une instance de Dto.RectangleRecord
 	//ayant les propriétés x1,y1,largeur,hauteur et fillColor
