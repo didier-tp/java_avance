@@ -1,6 +1,10 @@
 package tp.calculs;
 
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,11 +28,24 @@ public class TestParametreCalculsFinanciers {
 	private CalculsFinanciers calculsFinanciers;//à tester
 	
 
+	@BeforeEach
 	public void init() {
-		//...
+		calculsFinanciers=new CalculsFinanciers();
 	}
-	
-	//...
+
+	@ParameterizedTest
+	@CsvSource(delimiter = ';',
+			value= {"24;10000.0;2.5;427.60" ,
+					"48;50000.0;3.0;1106.72" ,
+					"60;60000;2.0;1051.67" ,
+					"120;80000;2.5;754.16"
+			}
+	)
+	public void testMensualise(int nbMois,double montant,double tauxAnnuelPct,double expectedMensualite){
+         double mensualite=calculsFinanciers.mensualite(montant,nbMois,tauxAnnuelPct);
+		 logger.info("menualite="+mensualite);
+		 Assertions.assertEquals(expectedMensualite,mensualite,0.01);
+	}
 	
 	@Test
 	public void testTemporaire() {
